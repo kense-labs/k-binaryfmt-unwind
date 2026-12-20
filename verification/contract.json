@@ -1,0 +1,8 @@
+{
+  "scope": "CFI/FDE 栈帧展开器，校验栈指针 8 字节对齐与单调递增 CFA 约束，杜绝无限循环或越出栈顶。",
+  "domain": "当前 SP、栈顶上限与 FDE 帧大小组合共 36 组栈展开校验。",
+  "mutant": [
+    "    if cfa <= sp || cfa > stack_top {",
+    "    if cfa < sp || cfa > stack_top {"
+  ]
+}
