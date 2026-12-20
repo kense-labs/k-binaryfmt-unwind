@@ -1,7 +1,7 @@
 namespace binaryfmt_unwind;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_unwind_core;
 
 struct UnwindStep {
     ok:      bool = false,
@@ -17,7 +17,7 @@ fn unwind_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn unwind_frame(sp: i64, stack_top: i64, cfa_offset: i64) -> UnwindStep {
-    if !core::aligned8(sp) || !core::aligned8(stack_top) || cfa_offset < 0 || (cfa_offset % 8) != 0 {
+    if !binaryfmt_unwind_core::aligned8(sp) || !binaryfmt_unwind_core::aligned8(stack_top) || cfa_offset < 0 || (cfa_offset % 8) != 0 {
         return UnwindStep { ok: false, rc: 1, .. };
     }
     let cfa = sp + cfa_offset;

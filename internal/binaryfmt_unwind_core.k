@@ -1,4 +1,4 @@
-namespace core;
+namespace binaryfmt_unwind_core;
 
 import std;
 

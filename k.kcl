@@ -1,6 +1,6 @@
 package {
     name = "binaryfmt_unwind"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1172 K 栈展开信息 (系统互操作 / 程序与对象文件)"
