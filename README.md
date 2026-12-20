@@ -1,6 +1,6 @@
 # k-binaryfmt-unwind
 
-K1172 · 栈展开信息 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1172 · 栈展开信息 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CFI/FDE 栈帧展开器，校验栈指针 8 字节对齐与单调递增 CFA 约束，杜绝无限循环或越出栈顶。
 
@@ -11,7 +11,7 @@ CFI/FDE 栈帧展开器，校验栈指针 8 字节对齐与单调递增 CFA 约�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_unwind;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-unwind --version "^0.1.0"
+k add kense-labs/k-binaryfmt-unwind --version "^0.1.1"
 k lock
 k audit
 ```
