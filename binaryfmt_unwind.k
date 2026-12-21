@@ -10,14 +10,14 @@ struct UnwindStep {
     ra_slot: i64  = 0,
 }
 
-fn unwind_diagnostic(rc: i64) -> const u8[:] {
+inline fn unwind_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unaligned stack pointer or invalid frame offset"; }
     return "unwound CFA fails monotonicity or exceeds stack top";
 }
 
-fn unwind_frame(sp: i64, stack_top: i64, cfa_offset: i64) -> UnwindStep {
-    if !binaryfmt_unwind_core::aligned8(sp) || !binaryfmt_unwind_core::aligned8(stack_top) || cfa_offset < 0 || (cfa_offset % 8) != 0 {
+inline fn unwind_frame(sp: i64, stack_top: i64, cfa_offset: i64) -> UnwindStep {
+    if !binaryfmt_unwind_core::aligned8(sp) || !binaryfmt_unwind_core::aligned8(stack_top) || cfa_offset < 0 || (cfa_offset & 7) != 0 {
         return UnwindStep { ok: false, rc: 1, .. };
     }
     let cfa = sp + cfa_offset;
